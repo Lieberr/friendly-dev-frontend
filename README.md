@@ -1,87 +1,163 @@
-# Welcome to React Router!
+# 💼 React Portfólio Project
 
-A modern, production-ready template for building full-stack React applications using React Router.
+This project is a professional portfolio developed in React with TypeScript, focused on modern best practices for front-end development, advanced routing, and optimized rendering.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+The application was built using React Router with Data APIs, exploring concepts such as SSR (Server-Side Rendering), Client Hydration, Loaders, Actions, dynamic routes, and reusable layouts.
 
-## Features
+![React Portfólio Project Preview](./public/images/Portfólio%20Project.png)
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
+# Technologies Used
 
-## Getting Started
+- React
+- TypeScript
+- React Router v7
+- Tailwind CSS
+- Vite
+- Git & GitHub
 
-### Installation
 
-Install the dependencies:
 
-```bash
-npm install
-```
+# Technical Highlights
 
-### Development
+- Server-side rendering
+- Hot Module Replacement (HMR)
+- Asset bundling and optimization
+- Data loading and mutations
+- TypeScript by default
+- TailwindCSS for styling
+- [React Router docs](https://reactrouter.com/)
 
-Start the development server with HMR:
 
-```bash
-npm run dev
-```
 
-Your application will be available at `http://localhost:5173`.
+# Route declaration
 
-## Building for Production
+To create routes, I used a routes.ts file to create all the routes for my website:
 
-Create a production build:
+```ts
 
-```bash
-npm run build
-```
+import { type RouteConfig, index, route, layout } from "@react-router/dev/routes";
 
-## Deployment
+export default [
+    layout('./routes/layouts/home.tsx', [index("routes/home/index.tsx")]),
+    layout('./routes/layouts/main.tsx', [
+        route('about', './routes/about/index.tsx'),
+        route('contact', './routes/contact/index.tsx'),
+        route('projects', './routes/projects/index.tsx'),
+        route('projects/:id', './routes/projects/details.tsx'),
+        route('blog', './routes/blog/index.tsx'),
+        route('blog/:slug', './routes/blog/details.tsx'),
+        route('*', './routes/errors/not-found.tsx')
 
-### Docker Deployment
+    ])
 
-To build and run using Docker:
 
-```bash
-docker build -t my-app .
+] satisfies RouteConfig;
 
-# Run the container
-docker run -p 3000:3000 my-app
-```
-
-The containerized application can be deployed to any platform that supports Docker, including:
-
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
 
 ```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
+
+# Typing to use in React Router
+
+In this project, I used TypeScript's static typing to ensure greater control, making the code more secure, readable, and easier to maintain
+
+```ts
+
+export type Project = {
+    id: number;
+    documentId: string;
+    title: string;
+    description: string;
+    image: string;
+    url: string;
+    date: string;
+    category: string;
+    featured: boolean;
+}
+
+
+export type PostMeta = {
+    id: string;
+    slug: string;
+    title: string;
+    excerpt: string;
+    data: string;
+    image: string;
+}
+
+export type StrapiResponse<T> = {
+    data: T[]
+}
+
+export type StrapiProject = {
+    id: number;
+    documentId: string;
+    title: string;
+    description: string;
+    image?: {
+        url: string;
+        formats?: {
+            thumbnail?: {url: string};
+            small?: {url: string};
+            medium?: {url: string};
+            large?: {url: string};
+        }
+    }
+    url: string;
+    date: string;
+    category: string;
+    featured: boolean;
+}
+
+
+export type StrapiPost = {
+    id: number;
+    documentId: string;
+    title: string;
+    slug: string;
+    excerpt: string;
+    image?: {
+        url: string;
+        formats?: {
+            thumbnail?: {url: string};
+            small?: {url: string};
+            medium?: {url: string};
+            large?: {url: string};
+        }
+    }
+
+    date: string;
+
+}
 ```
 
-## Styling
+# 🌎 Live demo
 
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
+The demo may take up to 50 seconds to load because I'm using a render for backend Deploy
 
----
+🔗 https://friendly-dev-gustavolieb.vercel.app/
 
-Built with ❤️ using React Router.
+
+# Completeness
+
+- Organized and scalable project structure
+- Layout Routes for reusing infrastructure
+- Actions for submitting forms
+- Form validation integrated with Actions
+- Customized 404 page
+- Blog System with Markdown
+- Filter and sort posts by date
+- Filter by category (Projects & Blog)
+- Featured Projects
+- Responsive Menu
+
+
+
+
+
+
+
+
+
+
+
+
